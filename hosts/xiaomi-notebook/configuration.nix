@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, pkgs, ... }:
 
 {
   # --- hostname ---
@@ -22,6 +22,12 @@
     open = false;
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+  };
+
+  # 指纹识别
+  services.fprintd = {
+    enable = true;
+    package = inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.fprinted;
   };
 
   # 系统版本 (千万别删)

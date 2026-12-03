@@ -47,6 +47,28 @@
           "editor.defaultFormatter" = "jnoortheen.nix-ide";
           "editor.formatOnSave" = true;
         };
+
+        "[json]" = {
+            "editor.defaultFormatter" = "esbenp.prettier-vscode";
+        };
+
+        "[jsonc]" = {
+            "editor.defaultFormatter" = "esbenp.prettier-vscode";
+        };
+
+        "json.schemaDownload.trustedDomains" = {
+          "https://schemastore.azurewebsites.net/" = true;
+          "https://raw.githubusercontent.com/microsoft/vscode/" = true;
+          "https://raw.githubusercontent.com/devcontainers/spec/" = true;
+          "https://www.schemastore.org/" = true;
+          "https://json.schemastore.org/" = true;
+          "https://spec.openapis.org/" = true;
+          "https://json-schema.org/" = true;
+          "https://developer.microsoft.com/json-schemas/" = true;
+          "https://biomejs.dev" = true;
+        };
+
+        "editor.unicodeHighlight.nonBasicASCII" = false;
       };
     };
 
