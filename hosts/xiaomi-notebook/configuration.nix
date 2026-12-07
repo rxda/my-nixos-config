@@ -27,7 +27,7 @@
   # 指纹识别
   services.fprintd = {
     enable = true;
-    package = inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.fprinted;
+    package = inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.fprintd;
   };
 
   # 系统版本 (千万别删)

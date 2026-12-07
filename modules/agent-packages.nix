@@ -16,13 +16,23 @@ let
         --prefix PATH : ${agentPkgs.lib.makeBinPath [ agentPkgs.bubblewrap ]}
     '';
   };
+
+  chatgptWithBwrap = agentPkgs.symlinkJoin {
+    name = "chatgpt-with-bwrap";
+    paths = [ agentPkgs.chatgpt ];
+    nativeBuildInputs = [ agentPkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/chatgpt \
+        --prefix PATH : ${agentPkgs.lib.makeBinPath [ agentPkgs.bubblewrap ]}
+    '';
+  };
 in
 {
   home.packages = with agentPkgs; [
     codex
     cc-switch
     opencode
-    chatgpt
+    chatgptWithBwrap
     deepseekHarnessWithBwrap
   ];
 }

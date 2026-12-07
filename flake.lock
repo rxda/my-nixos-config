@@ -409,11 +409,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796267105,
-        "narHash": "sha256-e5k+5E9ObrTMgfrXEdczJKPipT+Zdy4sZkXObfUReT8=",
+        "lastModified": 1796268485,
+        "narHash": "sha256-vH2+3ASXEjUFEN7nItWmMsQhAdNO1essUCJyPLLEibc=",
         "owner": "rxda",
         "repo": "nur-packages",
-        "rev": "da30c7e27b20284e4b7f264e38aa5818f0dd5a5a",
+        "rev": "f520f9020760f78213989f56d15dc1afe56fa7c8",
         "type": "github"
       },
       "original": {
@@ -489,7 +489,8 @@
         "nur-rxda": "nur-rxda",
         "nur-xddxdd": "nur-xddxdd",
         "sing-box-unstable": "sing-box-unstable",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "wowtype": "wowtype"
       }
     },
     "rust-analyzer-src": {
@@ -598,6 +599,27 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "wowtype": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795628263,
+        "narHash": "sha256-XARDMPlHIcGguuZ2yMhTyvrvX+3Rq+/pCj1c5RCFKw4=",
+        "owner": "Gloridust",
+        "repo": "WowType",
+        "rev": "af506728714377b6c416045dc5baf06fadeb8014",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Gloridust",
+        "ref": "release",
+        "repo": "WowType",
         "type": "github"
       }
     }
