@@ -34,5 +34,7 @@ in
     opencode
     chatgptWithBwrap
     deepseekHarnessWithBwrap
+    inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.orca
+    inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.bilibili-video-downloader
   ];
 }
