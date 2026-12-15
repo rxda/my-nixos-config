@@ -49,7 +49,7 @@ in
 
   dconf.settings = {
     "org/gnome/desktop/session" = {
-      idle-delay = lib.hm.gvariant.mkUint32 300;
+      idle-delay = lib.hm.gvariant.mkUint32 1800;
     };
 
     "org/gnome/settings-daemon/plugins/power" = {
@@ -68,6 +68,8 @@ in
     # 顺便设置锁屏壁纸
     "org/gnome/desktop/screensaver" = {
       picture-uri = lib.mkForce "file://${wallpaperFile}";
+      lock-enabled = true;
+      lock-delay = lib.hm.gvariant.mkUint32 0;
     };
 
     "org/gnome/desktop/wm/keybindings" = {

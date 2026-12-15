@@ -29,6 +29,8 @@
     enable = true;
     package = inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.fprintd;
   };
+  # 关闭sudo的指纹
+  security.pam.services.sudo.fprintAuth = false;
 
   # 系统版本 (千万别删)
   system.stateVersion = "26.05";

@@ -409,11 +409,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796692397,
-        "narHash": "sha256-O9pyiXnmIWZpB7silaeDNWuinHmTDxPz+xP0bM8XbJQ=",
+        "lastModified": 1796710772,
+        "narHash": "sha256-UCNQZhyFcBDRUivjf7UFpU8Gxj8faT22MtBlEA1OR6Y=",
         "owner": "rxda",
         "repo": "nur-packages",
-        "rev": "d9b20c699493230bb236cf4463b77c69fbb6aeea",
+        "rev": "56fbe924af3fd811b7ee11a3f3598fea5ffbfb53",
         "type": "github"
       },
       "original": {

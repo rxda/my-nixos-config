@@ -29,6 +29,7 @@ let
 in
 {
   home.packages = with agentPkgs; [
+    gh
     codex
     cc-switch
     opencode
