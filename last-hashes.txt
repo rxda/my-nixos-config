@@ -1,1 +1,1 @@
-/nix/store/798x9p35aircplvplk25qfjyp03sn896-linux-6.18.67|/nix/store/7w7l8mj3bkdwb54gwpkkci5l1q7ml781-nvidia-x11-620.85.02
+/nix/store/pvzr7xk0s20jv6cn124lijs9zj1xz90a-linux-6.18.68|/nix/store/7w7l8mj3bkdwb54gwpkkci5l1q7ml781-nvidia-x11-620.85.02
