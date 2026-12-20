@@ -9,7 +9,7 @@ let
   # 用 symlinkJoin 包装原包输出，原包本身可走缓存，不重建
   deepseekHarnessWithBwrap = agentPkgs.symlinkJoin {
     name = "deepseek-harness-with-bwrap";
-    paths = [ agentPkgs.deepseek-harness ];
+    paths = [ inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.deepseek-harness ];
     nativeBuildInputs = [ agentPkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/dsh \
