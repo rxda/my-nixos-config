@@ -93,13 +93,11 @@
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
       "https://cache.nixos.org" # 官方源
       "https://rxda-cache.cachix.org"
-      "https://attic.xuyh0120.win/lantian" # nur cache
     ];
 
     # 2. 添加信任公钥
     trusted-public-keys = [
       "rxda-cache.cachix.org-1:LDGrYaB+dF7wh+uWMLjh5VsckzFnnCyGkMH1sKHN++g="
-      "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" # nur cache
     ];
 
     experimental-features = [

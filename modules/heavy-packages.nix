@@ -31,7 +31,7 @@ in
     telegram-desktop # Telegram 桌面客户端
     snipaste # 截图与贴图工具
     gpu-screen-recorder-gtk # GPU 加速屏幕录制工具
-    inputs.nur-xddxdd.legacyPackages.${pkgs.stdenv.hostPlatform.system}.baidunetdisk # 百度网盘客户端
+    # inputs.nur-xddxdd.legacyPackages.${pkgs.stdenv.hostPlatform.system}.baidunetdisk # 百度网盘客户端
     # ============================================================
     # 游戏与娱乐
     # ============================================================
@@ -42,7 +42,7 @@ in
     # IDE 与办公
     # ============================================================
     jetbrains.idea # IntelliJ IDEA 集成开发环境
-    jetbrains.datagrip # JetBrains 数据库开发工具
+    # jetbrains.datagrip # JetBrains 数据库开发工具
     wpsoffice-cn # WPS Office 办公套件
     wechat # 微信桌面客户端
   ];

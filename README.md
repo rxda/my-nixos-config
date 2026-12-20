@@ -108,8 +108,6 @@ flake.nix
 | [`nix-vscode-extensions`](https://github.com/nix-community/nix-vscode-extensions) | VS Code 扩展 Nix 化 |
 | [`fenix`](https://github.com/nix-community/fenix) | Rust 工具链管理 |
 | [`sing-box-unstable`](https://github.com/rxda/sing-box-flake) | Sing-box 最新版 |
-| [`nur-xddxdd`](https://github.com/xddxdd/nur-packages) | 第三方包（百度网盘等） |
-
 ## 常用命令
 
 ```bash
