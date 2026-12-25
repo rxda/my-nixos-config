@@ -38,11 +38,9 @@
 │   ├── variables.nix                  # 系统级软件包 + 环境变量（JetBrains VM Options 等）
 │   ├── services.nix                   # 系统服务（SSH、Samba、Steam、Dufs、earlyoom、zram）
 │   ├── virtualization.nix             # 虚拟化（Docker rootless + Libvirt/KVM）
-│   ├── singbox.nix                    # Sing-box 代理服务（含订阅更新脚本）
 │   ├── tailscale.nix                  # Tailscale 组网
 │   ├── fcitx5-rime.nix                # 输入法（Fcitx5 + 雾凇拼音）
 │   ├── sops.nix                       # Sops-nix 加密凭据管理
-│   ├── aria2.nix                      # Aria2 下载服务 + AriaNg Web 面板
 │   ├── gateway.nix                    # 网关模式（NAT + 转发，用于旁路由）
 │   ├── xpra.nix                       # Xpra 远程桌面服务
 │   └── disable-hibernate.nix          # 禁用休眠（仅 link-eq12）
@@ -107,7 +105,6 @@ flake.nix
 | [`nixos-hardware`](https://github.com/NixOS/nixos-hardware) | 硬件优化配置 |
 | [`nix-vscode-extensions`](https://github.com/nix-community/nix-vscode-extensions) | VS Code 扩展 Nix 化 |
 | [`fenix`](https://github.com/nix-community/fenix) | Rust 工具链管理 |
-| [`sing-box-unstable`](https://github.com/rxda/sing-box-flake) | Sing-box 最新版 |
 ## 常用命令
 
 ```bash
@@ -142,7 +139,6 @@ sudo nixos-install --flake .#link-eq12
 
 | 服务 | 端口 | 说明 |
 |------|------|------|
-| [Sing-box](system/singbox.nix) | - | Sing-box服务（TUN 模式），含自动更新订阅脚本 |
 | [Tailscale](system/tailscale.nix) | - | 虚拟组网 |
 | [Aria2](system/aria2.nix) | `6800` / `30020` | 下载服务 + AriaNg Web 面板 |
 | [Samba](system/services.nix) | `445` | 文件共享 |
