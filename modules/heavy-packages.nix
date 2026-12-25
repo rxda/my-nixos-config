@@ -41,7 +41,7 @@ in
     # ============================================================
     # IDE 与办公
     # ============================================================
-    jetbrains.idea # IntelliJ IDEA 集成开发环境
+    intellij-idea # IntelliJ IDEA 集成开发环境
     # jetbrains.datagrip # JetBrains 数据库开发工具
     wpsoffice-cn # WPS Office 办公套件
     wechat # 微信桌面客户端

@@ -31,10 +31,10 @@ in
   home.packages = with agentPkgs; [
     gh
     codex
-    cc-switch
     opencode
     chatgptWithBwrap
     deepseekHarnessWithBwrap
+    inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.cc-switch
     inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.orca
     inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.bilibili-video-downloader
   ];
