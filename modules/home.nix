@@ -12,6 +12,7 @@
     ./fcitx5-rime.nix
     ./template.nix
     ./gnome.nix
+    ./noctalia.nix
   ];
 
   # 用户基础信息

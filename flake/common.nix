@@ -23,6 +23,7 @@
     ../system/fonts.nix
     ../system/xpra.nix
     ../system/sops.nix
+    ../system/niri.nix
   ];
 
   # 将 Home Manager 集成到 NixOS，`nh os switch` 时一并更新用户配置。
