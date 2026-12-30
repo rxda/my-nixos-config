@@ -1,10 +1,37 @@
-{ pkgs, lib, ... }:
+{ pkgs, config, lib, ... }:
 
 {
   # --- GNOME 桌面 ---
   services.xserver.enable = true;
-  services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
+
+  # --- 登录界面：Noctalia Greeter (greetd) ---
+  # GDM 的 greeter 本身就是 GNOME Shell；换成 Noctalia Greeter 后登录界面与
+  # Niri + Noctalia 桌面风格一致。模块会自动启用 greetd。
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings = {
+      session.default = "Niri";
+      keyboard = {
+        layout = "us";
+        numlock = true;
+      };
+      cursor.size = 24;
+      # 登录界面空闲后不熄屏（EQ12 上 i915 从熄屏恢复可能黑屏）
+      idle.timeout = 0;
+    };
+    cursorTheme = {
+      package = pkgs.adwaita-icon-theme;
+      name = "Adwaita";
+    };
+    # 允许 Noctalia 同步外观到登录界面（Polkit 免密）
+    passwordlessSyncUsers = [ "rxda" ];
+  };
+
+  # greetd 不继承用户会话的 XDG_DATA_DIRS；显式把已安装的 Wayland 会话
+  # （Niri / GNOME）目录传进去，登录界面才能列出所有会话。
+  systemd.services.greetd.environment.XDG_DATA_DIRS =
+    "${config.services.displayManager.sessionData.desktops}/share";
 
   # GNOME Keyring (密码环)
   services.gnome.gnome-keyring.enable = true;
@@ -46,31 +73,6 @@
   # Disable autologin to avoid session conflicts
   services.displayManager.autoLogin.enable = false;
   services.getty.autologinUser = null;
-
-  # GDM 登录界面空闲后会熄屏并自动挂起。通过 HDMI KVM 切换器切走再切回时，
-  # N100 的 i915 驱动从挂起/熄屏恢复后可能只剩黑屏和鼠标指针。
-  # 关闭登录界面的自动挂起、熄屏和锁屏，让 GDM 始终保持可显示状态。
-  services.displayManager.gdm.autoSuspend = false;
-  programs.dconf.profiles.gdm.databases = lib.mkBefore [
-    {
-      settings = {
-        "org/gnome/desktop/session" = {
-          idle-delay = lib.gvariant.mkUint32 0;
-        };
-        "org/gnome/settings-daemon/plugins/power" = {
-          idle-dim = false;
-          sleep-inactive-ac-type = "nothing";
-          sleep-inactive-ac-timeout = lib.gvariant.mkInt32 0;
-          sleep-inactive-battery-type = "nothing";
-          sleep-inactive-battery-timeout = lib.gvariant.mkInt32 0;
-        };
-        "org/gnome/desktop/screensaver" = {
-          idle-activation-enabled = false;
-          lock-enabled = false;
-        };
-      };
-    }
-  ];
 
   # --- Nautilus / 文件管理器 ---
   # 在 Nautilus 右键菜单中添加 "在 VS Code 中打开" 选项

@@ -26,7 +26,7 @@
 
   # 指纹识别
   services.fprintd = {
-    enable = true;
+    enable = false;
     package = inputs.nur-rxda.packages.${pkgs.stdenv.hostPlatform.system}.fprintd;
   };
   # 关闭sudo的指纹

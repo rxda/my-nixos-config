@@ -7,6 +7,24 @@
     systemd.enable = false; # 由 Niri 启动
     settings = {
       shell.polkit_agent = true;
+      # 外观改动自动同步到 Noctalia Greeter 登录界面
+      shell.greeter_sync.auto_sync = true;
+
+      # 空闲行为：Noctalia 默认全部关闭，需要显式启用才会自动锁屏/熄屏。
+      idle.behavior = {
+        lock = {
+          enabled = true;
+          timeout = 1200;
+          action = "lock";
+        };
+        "screen-off" = {
+          enabled = true;
+          timeout = 1200;
+          # 手动锁屏后 10 秒熄屏；未锁屏时按上面的 1200 秒
+          locked_timeout = 10;
+          action = "screen_off";
+        };
+      };
     };
   };
 
